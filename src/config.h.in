@@ -109,6 +109,9 @@
 /* Define to 1 if you have the `dlsym' function. */
 #undef HAVE_DLSYM
 
+/* Define to 1 if you have the `elf_aux_info' function. */
+#undef HAVE_ELF_AUX_INFO
+
 /* Define to 1 if you have the `execvp' function. */
 #undef HAVE_EXECVP
 
@@ -117,6 +120,9 @@
 
 /* Define to 1 if you have the `getaddrinfo' function. */
 #undef HAVE_GETADDRINFO
+
+/* Define to 1 if you have the `getauxval' function. */
+#undef HAVE_GETAUXVAL
 
 /* Define to 1 if you have the `getuid' function. */
 #undef HAVE_GETUID
@@ -183,9 +189,6 @@
 
 /* Define if O_LARGEFILE flag for open(2) exists. */
 #undef HAVE_O_LARGEFILE
-
-/* Define to 1 if you have the <processthreadsapi.h> header file. */
-#undef HAVE_PROCESSTHREADSAPI_H
 
 /* Define to 1 if you have the `random' function. */
 #undef HAVE_RANDOM

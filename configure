@@ -6938,6 +6938,18 @@ then :
   printf "%s\n" "#define HAVE_CLOCK_GETTIME 1" >>confdefs.h
 
 fi
+ac_fn_c_check_func "$LINENO" "getauxval" "ac_cv_func_getauxval"
+if test "x$ac_cv_func_getauxval" = xyes
+then :
+  printf "%s\n" "#define HAVE_GETAUXVAL 1" >>confdefs.h
+
+fi
+ac_fn_c_check_func "$LINENO" "elf_aux_info" "ac_cv_func_elf_aux_info"
+if test "x$ac_cv_func_elf_aux_info" = xyes
+then :
+  printf "%s\n" "#define HAVE_ELF_AUX_INFO 1" >>confdefs.h
+
+fi
 
 LIBS=$oldLIBS
 
@@ -7396,22 +7408,23 @@ unsigned short int ascii_mm[] =
 		int use_ebcdic (int i) {
 		  return ebcdic_mm[i] + ebcdic_ii[i];
 		}
-		extern int foo;
-
-int
-main (void)
-{
-return use_ascii (foo) == use_ebcdic (foo);
-  ;
-  return 0;
-}
+		int
+		main (int argc, char **argv)
+		{
+		  /* Intimidate the compiler so that it does not
+		     optimize the arrays away.  */
+		  char *p = argv[0];
+		  ascii_mm[1] = *p++; ebcdic_mm[1] = *p++;
+		  ascii_ii[1] = *p++; ebcdic_ii[1] = *p++;
+		  return use_ascii (argc) == use_ebcdic (*p);
+		}
 _ACEOF
-if ac_fn_c_try_compile "$LINENO"
+if ac_fn_c_try_link "$LINENO"
 then :
-  if grep BIGenDianSyS conftest.$ac_objext >/dev/null; then
+  if grep BIGenDianSyS conftest$ac_exeext >/dev/null; then
 	      ac_cv_c_bigendian=yes
 	    fi
-	    if grep LiTTleEnDian conftest.$ac_objext >/dev/null ; then
+	    if grep LiTTleEnDian conftest$ac_exeext >/dev/null ; then
 	      if test "$ac_cv_c_bigendian" = unknown; then
 		ac_cv_c_bigendian=no
 	      else
@@ -7420,7 +7433,8 @@ then :
 	      fi
 	    fi
 fi
-rm -f core conftest.err conftest.$ac_objext conftest.beam conftest.$ac_ext
+rm -f core conftest.err conftest.$ac_objext conftest.beam \
+    conftest$ac_exeext conftest.$ac_ext
 else $as_nop
   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
@@ -7516,12 +7530,6 @@ ac_fn_c_check_header_compile "$LINENO" "windows.h" "ac_cv_header_windows_h" "$ac
 if test "x$ac_cv_header_windows_h" = xyes
 then :
   printf "%s\n" "#define HAVE_WINDOWS_H 1" >>confdefs.h
-
-fi
-ac_fn_c_check_header_compile "$LINENO" "processthreadsapi.h" "ac_cv_header_processthreadsapi_h" "$ac_includes_default"
-if test "x$ac_cv_header_processthreadsapi_h" = xyes
-then :
-  printf "%s\n" "#define HAVE_PROCESSTHREADSAPI_H 1" >>confdefs.h
 
 fi
 
@@ -16837,10 +16845,10 @@ case $host in
   aarch64-*linux*|arm64-*linux*|aarch64-*bsd*|arm64-*bsd*|aarch64-apple-darwin*|arm64-apple-darwin*)
     cpu_type="aarch64"
   ;;
-  arm*-*-linux*-*eabihf|armv7hl*-*-linux*)
+  arm*-*-linux*-*eabihf|armv7hl*-*-linux*|arm*-*bsd*hf)
     cpu_type="arm_fpu"
   ;;
-  arm*-*-linux*)
+  arm*-*-linux*|arm*-*bsd*)
     # check that... perhaps we are better off on arm with kernel math emulation
     cpu_type="arm_nofpu"
   ;;

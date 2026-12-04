@@ -154,7 +154,7 @@ if echo " $LIBS" | grep -q -w -- -lrt; then
   LIBRT=-lrt
 fi
 # Could actually be missing.
-AC_CHECK_FUNCS([clock_gettime])
+AC_CHECK_FUNCS([clock_gettime getauxval elf_aux_info])
 LIBS=$oldLIBS
 AC_SUBST(LIBM)
 dnl "Checking for egrep is broken after removal of libltdl stuff... checks use $EGREP, so searching it here."
@@ -198,7 +198,7 @@ else
 fi
 
 dnl We need the windows header also for checking the module mechanism.
-AC_CHECK_HEADERS([windows.h processthreadsapi.h])
+AC_CHECK_HEADERS([windows.h])
 # enable win32 code
 if test "x$ac_cv_header_windows_h" = xyes -a "x$host_os" != xcygwin -a "x$host_os" != xmidipix; then
   win32_specific_codes=enabled
@@ -870,10 +870,10 @@ case $host in
   aarch64-*linux*|arm64-*linux*|aarch64-*bsd*|arm64-*bsd*|aarch64-apple-darwin*|arm64-apple-darwin*)
     cpu_type="aarch64"
   ;;
-  arm*-*-linux*-*eabihf|armv7hl*-*-linux*)
+  arm*-*-linux*-*eabihf|armv7hl*-*-linux*|arm*-*bsd*hf)
     cpu_type="arm_fpu"
   ;;
-  arm*-*-linux*)
+  arm*-*-linux*|arm*-*bsd*)
     # check that... perhaps we are better off on arm with kernel math emulation
     cpu_type="arm_nofpu"
   ;;
